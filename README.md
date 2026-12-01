@@ -26,3 +26,7 @@ Nginx、FastAPI、Python worker、PostgreSQL、Redis 五服务。宿主端口见
 7. 10:45 观察者复核签单指纹。
 
 64 位汉明距离占 65%，六地标平均差占 35%，比较每盘原型和镜像，接受距离不超 0.20 且最佳与次佳至少相差 0.055。镜像行反转并逆序到位，枚举 `face`/`mirrored` 对应 `label_metric.py` 和模型迁移。授权枚举在 `catalog.py`。SHA-256 精确匹配独立于光学近似，仅当读回和许可证据齐全才签。
+
+## 捐赠登记认领
+
+捐来的旧盘常装错盒，先入 `POST /registrations` 登记，盘号留空。标签照片 `POST /registrations/{code}/labels` 与背面盘环查验 `POST /registrations/{code}/ring-checks` 谁先录都行，各可补拍多次，核对时只取各自最新一条。`POST /registrations/{code}/recheck` 判读最新标签（分清 `face`/`mirrored`）：距离不超 0.20、领先幅度至少 0.055，且最新盘环号与认出档案的实物环一致才认领成功，回填盘号并把这两条证据提升为标签查验、判读和反面见证，只有这份登记能进入只读校验（沿用 `POST /labels/{标签照片号}/readbacks` 及清单签发）。有疑义先挂起，`hold_reason` 记 `label_uncertain`/`ring_mismatch`/`accession_claimed`，补拍后再核对；重试只作用于原登记，不新增登记，已认领的重试直接返回原认领。同一盘被两份登记同时认领时，档案行锁加 `registration_claims.accession_code` 唯一约束只放行一份，另一份挂起。认领后证据封存。`GET /registrations/{code}/claim` 可查认领用的是哪张标签照片和哪次盘环查验。
